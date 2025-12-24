@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ammu’s Fun Zone 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    width:92%;
+    max-width:420px;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    border-radius:22px;
+    padding:22px;
+    text-align:center;
+    color:white;
+    box-shadow:0 25px 50px rgba(0,0,0,0.25);
+}
+
+h1{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+p{
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+button{
+    padding:12px 26px;
+    border:none;
+    border-radius:30px;
+    background:#ff3d68;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.stage{
+    display:none;
+}
+
+.score{
+    margin:10px 0;
+    font-size:18px;
+}
+
+.game-area{
+    position:relative;
+    height:320px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.15);
+    overflow:hidden;
+}
+
+.item{
+    position:absolute;
+    font-size:30px;
+    cursor:pointer;
+    animation: fall linear;
+}
+
+@keyframes fall{
+    from{top:-40px;}
+    to{top:340px;}
+}
+
+.progress{
+    height:6px;
+    background:rgba(255,255,255,0.3);
+    border-radius:10px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:white;
+    transition:width 0.3s;
+}
+
+.final{
+    display:none;
+    animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:scale(0.9);}
+    to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hi Ammu 😌💖</h1>
+    <p>This is not just cute… it’s FUN.  
+    Let’s see if you can finish all levels 😏</p>
+
+    <button id="startBtn">Start Playing 🎮</button>
+
+    <!-- Stage 1 -->
+    <div class="stage" id="stage1">
+        <div class="score">Catch Hearts ❤️: <span id="score1">0</span>/10</div>
+        <div class="progress"><div class="bar" id="bar1"></div></div>
+        <div class="game-area" id="area1"></div>
+    </div>
+
+    <!-- Stage 2 -->
+    <div class="stage" id="stage2">
+        <div class="score">Avoid 💔 — Score: <span id="score2">0</span>/8</div>
+        <div class="progress"><div class="bar" id="bar2"></div></div>
+        <div class="game-area" id="area2"></div>
+    </div>
+
+    <!-- Final -->
+    <div class="final" id="final">
+        <h2>🥹💖 You did it Ammu</h2>
+        <p>
+            Okay listen…  
+            This whole thing exists just to make you smile.  
+            If you’re bored — come here.  
+            If you’re sad — come here.  
+            If you’re happy — still come here 😌  
+        </p>
+        <h3>I like you. A lot. 💕</h3>
+    </div>
+</div>
+
+<script>
+let s1=0,s2=0;
+let interval1,interval2;
+
+document.getElementById("startBtn").onclick=()=>{
+    document.getElementById("startBtn").style.display="none";
+    startStage1();
+};
+
+function startStage1(){
+    document.getElementById("stage1").style.display="block";
+    interval1=setInterval(()=>{
+        spawn("❤️","area1",(el)=>{
+            s1++;
+            update("score1","bar1",s1,10);
+            if(s1>=10){
+                clearInterval(interval1);
+                document.getElementById("stage1").style.display="none";
+                startStage2();
+            }
+        });
+    },700);
+}
+
+function startStage2(){
+    document.getElementById("stage2").style.display="block";
+    interval2=setInterval(()=>{
+        spawn(Math.random()>0.3?"❤️":"💔","area2",(el)=>{
+            if(el.innerHTML==="💔"){
+                s2=Math.max(0,s2-1);
+            }else{
+                s2++;
+            }
+            update("score2","bar2",s2,8);
+            if(s2>=8){
+                clearInterval(interval2);
+                document.getElementById("stage2").style.display="none";
+                document.getElementById("final").style.display="block";
+            }
+        });
+    },650);
+}
+
+function spawn(symbol,area,clickFn){
+    let el=document.createElement("div");
+    el.className="item";
+    el.innerHTML=symbol;
+    el.style.left=Math.random()*85+"%";
+    el.style.animationDuration=(3+Math.random()*2)+"s";
+    el.onclick=()=>{clickFn(el); el.remove();};
+    document.getElementById(area).appendChild(el);
+    setTimeout(()=>{el.remove();},4500);
+}
+
+function update(scoreId,barId,val,max){
+    document.getElementById(scoreId).innerText=val;
+    document.getElementById(barId).style.width=(val/max*100)+"%";
+}
+</script>
+
+</body>
+</html>
